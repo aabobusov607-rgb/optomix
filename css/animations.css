@@ -1,0 +1,123 @@
+/* ==========================================================================
+   OPTOMIX.KG × MOND — MICRO-ANIMATIONS & SCROLL REVEALS
+   ========================================================================== */
+
+/* 1. Scroll Reveal Effects */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.45s;
+}
+
+/* 2. Hero Image Entrance */
+@keyframes heroShoeEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-shoe-frame {
+  animation: heroShoeEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Subtle Ambient Emerald Pulse */
+@keyframes emeraldGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 168, 90, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(0, 168, 90, 0.35);
+  }
+}
+
+.glow-pulse {
+  animation: emeraldGlowPulse 4s infinite ease-in-out;
+}
+
+/* 4. Marquee for Top Bar */
+@keyframes tickerSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerSlide 35s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* 5. Shimmer / Material Highlight */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(250%) rotate(25deg);
+  }
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%) rotate(25deg);
+  transition: none;
+}
+
+.btn-primary:hover::after {
+  animation: lightSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 6. Subtle Floating Animation */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-slow {
+  animation: subtleFloat 6s ease-in-out infinite;
+}

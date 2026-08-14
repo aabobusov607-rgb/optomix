@@ -1,0 +1,418 @@
+/* ==========================================================================
+   OPTOMIX.KG × MOND — LUXURY FOOTWEAR DESIGN SYSTEM & MAIN STYLES
+   Palette: BLACK × GREEN LUXURY
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Color Palette */
+  --color-black: #080B09;
+  --color-graphite: #111512;
+  --color-surface-card: #161B17;
+  --color-surface-light: #1D231E;
+  
+  --color-dark-green: #063D27;
+  --color-deep-forest: #032014;
+  --color-emerald: #00A85A;
+  --color-emerald-hover: #00BF66;
+  --color-emerald-glow: rgba(0, 168, 90, 0.2);
+  --color-emerald-soft: rgba(0, 168, 90, 0.08);
+
+  --color-cream: #F3F1E9;
+  --color-cream-muted: #E2DFD2;
+  --color-white: #FFFFFF;
+
+  --color-text-primary: #F3F1E9;
+  --color-text-muted: #9BA59D;
+  --color-text-dim: #647067;
+  --color-text-dark: #080B09;
+
+  --color-border-subtle: rgba(243, 241, 233, 0.08);
+  --color-border-hover: rgba(0, 168, 90, 0.35);
+  --color-border-cream: rgba(8, 11, 9, 0.12);
+
+  /* Typography */
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --font-editorial: 'Space Grotesk', monospace, sans-serif;
+  --font-luxury: 'Cinzel', serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+  --spacing-2xl: 64px;
+  --spacing-3xl: 96px;
+  --spacing-4xl: 128px;
+
+  /* Container */
+  --container-max-width: 1440px;
+  --container-padding: 32px;
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s var(--ease-luxury);
+  --transition-smooth: 0.4s var(--ease-luxury);
+  --transition-slow: 0.8s var(--ease-luxury);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--color-black);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* Subtle Film Grain Texture Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: radial-gradient(rgba(0, 168, 90, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+  outline: none;
+}
+
+/* Layout Utilities */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.container-wide {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.display-title-1 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.display-title-2 {
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.section-label {
+  font-family: var(--font-editorial);
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-emerald);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--color-emerald);
+}
+
+.section-header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.section-header.text-center {
+  text-align: center;
+}
+
+.section-header.text-center .section-label {
+  justify-content: center;
+}
+
+.section-header.text-center .section-label::before {
+  display: none;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  max-width: 640px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--color-cream);
+  color: var(--color-text-dark);
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(243, 241, 233, 0.15);
+}
+
+.btn-secondary-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--color-dark-green);
+  color: var(--color-cream);
+  border: 1px solid var(--color-emerald);
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary-emerald:hover {
+  background-color: var(--color-emerald);
+  color: var(--color-black);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--color-emerald-glow);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--color-cream);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-cream);
+  background: rgba(243, 241, 233, 0.04);
+}
+
+.btn-whatsapp-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #25D366;
+  color: #080B09;
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+.btn-whatsapp-solid:hover {
+  background-color: #2bf074;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+}
+
+/* Badges & Tags */
+.badge-mond {
+  font-family: var(--font-editorial);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: var(--color-dark-green);
+  color: var(--color-emerald);
+  border: 1px solid rgba(0, 168, 90, 0.4);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.badge-status {
+  font-family: var(--font-editorial);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: rgba(243, 241, 233, 0.1);
+  color: var(--color-cream);
+  padding: 4px 10px;
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+}
+
+/* Modals & Backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(8, 11, 9, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Toast System */
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-item {
+  background-color: var(--color-graphite);
+  color: var(--color-cream);
+  border: 1px solid var(--color-emerald);
+  padding: 14px 20px;
+  border-radius: 2px;
+  font-family: var(--font-editorial);
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 16px var(--color-emerald-glow);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all var(--transition-fast);
+  pointer-events: auto;
+}
+
+.toast-item.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-emerald);
+  box-shadow: 0 0 8px var(--color-emerald);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 24px;
+    --spacing-3xl: 64px;
+    --spacing-2xl: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 16px;
+    --spacing-3xl: 48px;
+    --spacing-2xl: 36px;
+  }
+  .btn-primary, .btn-secondary-emerald, .btn-outline, .btn-whatsapp-solid {
+    padding: 14px 24px;
+    font-size: 0.8125rem;
+  }
+}

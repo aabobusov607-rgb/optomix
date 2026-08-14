@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPTOMIX.KG — Оптовая продажа обуви | Основатель бренда MOND</title>
+  <meta name="description" content="OPTOMIX.KG — ведущий оптовый поставщик мужской обуви из Кыргызстана (рынок Дордой) и создатель собственного премиального обувного бренда MOND. Минимальный заказ от 1 линейки. Доставка по СНГ.">
+  <meta name="keywords" content="обувь оптом Бишкек, OPTOMIX, обувь Дордой оптом, бренд MOND, мужская обувь оптом Кыргызстан, производитель обуви MOND">
+  
+  <!-- OpenGraph -->
+  <meta property="og:title" content="OPTOMIX.KG × MOND | Wholesale Footwear & Own Brand">
+  <meta property="og:description" content="Премиальный оптовый поставщик обуви из Кыргызстана и основатель обувного бренда MOND.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero_shoe.jpg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080B09'/><circle cx='50' cy='50' r='35' fill='%2300A85A'/><text x='50' y='60' font-size='38' font-weight='bold' text-anchor='middle' fill='%23080B09'>O</text></svg>">
+</head>
+<body>
+
+  <!-- Top Info Bar (Ticker) -->
+  <div class="top-info-bar">
+    <div class="container-wide top-bar-inner">
+      <div class="top-bar-ticker">
+        <div class="ticker-track">
+          <span>ОПТОВАЯ ПРОДАЖА ОБУВИ</span>
+          <span class="ticker-dot"></span>
+          <span>КЫРГЫЗСТАН • РЫНОК ДОРДОЙ</span>
+          <span class="ticker-dot"></span>
+          <span>ОСНОВАТЕЛЬ БРЕНДА MOND</span>
+          <span class="ticker-dot"></span>
+          <span>ДОСТАВКА ПО РЕГИОНАМ И СНГ</span>
+          <span class="ticker-dot"></span>
+          <span>МИНИМАЛЬНЫЙ ЗАКАЗ ОТ 1 ЛИНЕЙКИ</span>
+          <span class="ticker-dot"></span>
+          <span>ОПТОВАЯ ПРОДАЖА ОБУВИ</span>
+          <span class="ticker-dot"></span>
+          <span>КЫРГЫЗСТАН • РЫНОК ДОРДОЙ</span>
+          <span class="ticker-dot"></span>
+          <span>ОСНОВАТЕЛЬ БРЕНДА MOND</span>
+          <span class="ticker-dot"></span>
+          <span>ДОСТАВКА ПО РЕГИОНАМ И СНГ</span>
+        </div>
+      </div>
+      <div class="top-bar-links">
+        <a href="#contacts" class="top-bar-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Дордой, Кербен 9/58
+        </a>
+        <a href="javascript:void(0)" onclick="openPriceListModal()" class="top-bar-link" style="color: var(--color-emerald);">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Оптовый прайс 2026
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Site Header -->
+  <header class="site-header">
+    <div class="container-wide header-inner">
+      <div class="header-left">
+        <a href="#" class="logo-group">
+          <div class="logo-text">OPTOMIX<span>.KG</span></div>
+          <div class="logo-sub">FOUNDER OF MOND</div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="#" class="nav-link">ГЛАВНАЯ</a>
+          <a href="#catalogSection" class="nav-link">КАТАЛОГ</a>
+          <a href="#mondBrandSection" class="nav-link brand-highlight">MOND</a>
+          <a href="#wholesaleSection" class="nav-link">ОПТОМ</a>
+          <a href="#aboutSection" class="nav-link">О НАС</a>
+          <a href="#contacts" class="nav-link">КОНТАКТЫ</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <!-- Currency switch -->
+        <div class="currency-select-wrap">
+          <select id="currencySelector" class="currency-select" title="Выбор валюты каталога">
+            <option value="KGS">KGS (сом)</option>
+            <option value="RUB">RUB (₽)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+
+        <!-- Search button -->
+        <button type="button" class="header-icon-btn" onclick="openSearchModal()" title="Поиск по каталогу" id="btnHeaderSearch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <!-- Wishlist button -->
+        <button type="button" class="header-icon-btn" onclick="cart.openWishlistDrawer()" title="Избранные модели" id="btnHeaderWishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-count-badge" style="position: absolute; top: -4px; right: -4px; display: none;">0</span>
+        </button>
+
+        <!-- Direct WhatsApp button -->
+        <a href="https://wa.me/996700000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%BE%D0%BF%D1%82%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%20%D0%BE%D0%B1%D1%83%D0%B2%D0%B8%20OPTOMIX%20%2F%20MOND" 
+           target="_blank" rel="noopener" class="header-icon-btn" style="color: #25D366;" title="Написать в WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </a>
+
+        <!-- Cart drawer trigger -->
+        <button type="button" class="header-cart-btn" onclick="cart.openCartDrawer()" id="btnHeaderCart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>ЗАКАЗ</span>
+          <span class="cart-count-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Mobile hamburger toggle -->
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="logo-group">
+      <div class="logo-text">OPTOMIX<span>.KG</span></div>
+      <div class="logo-sub">FOUNDER OF MOND</div>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#" class="nav-link">ГЛАВНАЯ</a>
+      <a href="#catalogSection" class="nav-link">КАТАЛОГ</a>
+      <a href="#mondBrandSection" class="nav-link brand-highlight">БРЕНД MOND</a>
+      <a href="#categoriesSection" class="nav-link">КАТЕГОРИИ</a>
+      <a href="#editorialSection" class="nav-link">НОВАЯ КОЛЛЕКЦИЯ</a>
+      <a href="#wholesaleSection" class="nav-link">ОПТОВЫЙ КАЛЬКУЛЯТОР</a>
+      <a href="#aboutSection" class="nav-link">О НАС</a>
+      <a href="#contacts" class="nav-link">КОНТАКТЫ</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px;">
+      <button class="btn-primary" onclick="openPriceListModal(); document.getElementById('modalBackdrop').click();">СКАЧАТЬ ПРАЙС</button>
+      <a href="https://wa.me/996700000000" target="_blank" class="btn-whatsapp-solid" style="text-align: center;">НАПИСАТЬ В WHATSAPP</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-giant-watermark">OPTOMIX</div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal-on-scroll">
+          <div class="hero-badge-row">
+            <span class="badge-mond">FOUNDER OF MOND</span>
+            <span class="badge-status">ОБУВЬ ОПТОМ</span>
+          </div>
+
+          <h1 class="display-title-1 hero-title">
+            ОБУВЬ,<br>
+            КОТОРУЮ<br>
+            ВЫБИРАЮТ
+          </h1>
+
+          <p class="hero-subtitle">
+            Оптовые поставки современной мужской обуви. Эксклюзивные линейки собственного обувного бренда <strong>MOND</strong> и проверенные хиты рынка.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalogSection" class="btn-primary">СМОТРЕТЬ КАТАЛОГ</a>
+            <a href="#wholesaleSection" class="btn-secondary-emerald">СТАТЬ ПАРТНЁРОМ</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-item">
+              <span class="meta-val">КЫРГЫЗСТАН</span>
+              <span class="meta-lbl">EST. 2024 • ДОРДОЙ</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-val">ОТ 1 ЛИНЕЙКИ</span>
+              <span class="meta-lbl">МИНИМАЛЬНЫЙ ОБЪЕМ</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-val">MOND</span>
+              <span class="meta-lbl">СОБСТВЕННОЕ ПРОИЗВОДСТВО</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-shoe-composition">
+          <div class="hero-shoe-frame glow-pulse">
+            <img src="assets/images/hero_shoe.jpg" alt="Флагманский кроссовок MOND APEX-01 на бетонном постаменте">
+            
+            <div class="hero-floating-card">
+              <div class="floating-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="floating-card-text">
+                <div class="fc-title">MOND APEX-01 MATTE</div>
+                <div class="fc-sub">Линейка 8 пар • В наличии на складе</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MOND BRAND MASTER BLOCK -->
+    <section class="brand-master-section" id="mondBrandSection">
+      <div class="brand-bg-mond">MOND</div>
+
+      <div class="container brand-master-grid">
+        <div class="brand-master-media reveal-on-scroll">
+          <div class="brand-image-wrap">
+            <img src="assets/images/mond_collection.jpg" alt="Коллекция обуви собственного бренда MOND от OPTOMIX">
+          </div>
+          <div class="brand-badge-stamp">FOUNDED BY OPTOMIX</div>
+        </div>
+
+        <div class="brand-master-info reveal-on-scroll reveal-delay-1">
+          <div class="brand-kicker">СОБСТВЕННЫЙ БРЕНД OPTOMIX</div>
+          <h2 class="brand-master-title">MOND</h2>
+          <div class="brand-subtitle-line">WHOLESALE FOOTWEAR. OWN BRAND. STRONG IDENTITY.</div>
+
+          <p class="brand-story-text">
+            <strong>OPTOMIX — основатель бренда MOND.</strong> Мы развиваем собственную линейку современной обуви, объединяя актуальный дизайн, анатомический комфорт и бескомпромиссное качество исполнения. Обувь MOND создается для тех, кто ценит европейскую эстетику и надежность.
+          </p>
+
+          <div class="brand-pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-title"><span>01</span> ИТАЛЬЯНСКИЕ КОЛОДКИ</div>
+              <div class="pillar-desc">Идеальная посадка по мужской стопе и комфорт с первой примерки.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title"><span>02</span> ОТБОРНАЯ КОЖА</div>
+              <div class="pillar-desc">Только плотная гидрофобная кожа Nappa и премиальный нубук.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title"><span>03</span> EVA & КАУЧУК</div>
+              <div class="pillar-desc">Облегченная подошва с высоким коэффициентом амортизации и сцепления.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title"><span>04</span> КОНТРОЛЬ ШВОВ</div>
+              <div class="pillar-desc">Ручной контроль каждой пары перед фасовкой в ростовку.</div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-secondary-emerald" onclick="filterByCategory('mond')">
+              КОЛЛЕКЦИЯ MOND →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORIES SECTION -->
+    <section class="categories-section" id="categoriesSection">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-label">КАТАЛОГ ПО НАПРАВЛЕНИЯМ</span>
+          <h2 class="display-title-2">КАТЕГОРИИ ОБУВИ</h2>
+        </div>
+
+        <div class="categories-horizontal-grid reveal-on-scroll" id="categoriesStrip">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NEW COLLECTION (EDITORIAL SPLIT) -->
+    <section class="editorial-collection-section" id="editorialSection">
+      <div class="container editorial-split-grid">
+        <div class="editorial-left reveal-on-scroll">
+          <span class="section-label">NEW COLLECTION</span>
+          <h2 class="editorial-main-title">
+            MOND<br>
+            NEW SEASON
+          </h2>
+          <div class="editorial-manifesto">
+            «Новые формы. Новые материалы. Новый характер.»
+          </div>
+          <p class="editorial-desc">
+            Встречайте обновленный релиз обуви MOND: матовая текстурированная кожа, монохромные архитектурные подошвы и повышенная износостойкость. Высокая маржинальность для ритейл-партнеров.
+          </p>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="filterByCategory('new')">СМОТРЕТЬ КОЛЛЕКЦИЮ</button>
+            <button type="button" class="btn-outline" style="color: var(--color-black); border-color: rgba(8,11,9,0.25);" onclick="openPriceListModal()">ОПТОВЫЙ ЛУКБУК PDF</button>
+          </div>
+        </div>
+
+        <div class="editorial-right reveal-on-scroll reveal-delay-1">
+          <div class="editorial-photo-frame">
+            <img src="assets/images/mond_new_season.jpg" alt="MOND New Season Shoe on Monolithic Concrete Podium">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADVANTAGES STRIP -->
+    <section class="advantages-strip">
+      <div class="container">
+        <div class="advantages-grid">
+          <div class="advantage-item">
+            <span class="adv-num">01 / УСЛОВИЯ</span>
+            <h3 class="adv-title">ТОЛЬКО ОПТОМ</h3>
+            <p class="adv-text">Минимальный заказ всего от 1 линейки (6–8 пар в коробке). Удобно для старта и расширения ассортимента.</p>
+          </div>
+          <div class="advantage-item">
+            <span class="adv-num">02 / АВТОРСТВО</span>
+            <h3 class="adv-title">СОБСТВЕННЫЙ БРЕНД</h3>
+            <p class="adv-text">Основатели MOND. Прямые поставки от первоисточника без посреднических наценок.</p>
+          </div>
+          <div class="advantage-item">
+            <span class="adv-num">03 / СТАНДАРТ</span>
+            <h3 class="adv-title">КАЧЕСТВО</h3>
+            <p class="adv-text">Проверенные ходовые модели, натуральные материалы и отсутствие брака в партиях.</p>
+          </div>
+          <div class="advantage-item">
+            <span class="adv-num">04 / ЛОГИСТИКА</span>
+            <h3 class="adv-title">ДОСТАВКА</h3>
+            <p class="adv-text">Быстрая отправка по всему Кыргызстану, в регионы России, Казахстан и страны СНГ через проверенные ТК.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRODUCT CATALOG ("BEST OF OPTOMIX") -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-label">АССОРТИМЕНТ</span>
+          <h2 class="display-title-2">BEST OF OPTOMIX</h2>
+          <p class="section-subtitle">
+            Флагманские модели MOND и топовые оптовые позиции OPTOMIX. Продажа стандартными ростовками (коробками).
+          </p>
+        </div>
+
+        <!-- Filter tabs & Controls -->
+        <div class="catalog-controls reveal-on-scroll">
+          <div class="filter-tabs-group">
+            <button type="button" class="filter-tab-btn active" data-cat="all" onclick="filterByCategory('all')">ВСЕ МОДЕЛИ</button>
+            <button type="button" class="filter-tab-btn" data-cat="mond" onclick="filterByCategory('mond')">★ MOND ORIGINALS</button>
+            <button type="button" class="filter-tab-btn" data-cat="sneakers" onclick="filterByCategory('sneakers')">КРОССОВКИ</button>
+            <button type="button" class="filter-tab-btn" data-cat="keds" onclick="filterByCategory('keds')">КЕДЫ</button>
+            <button type="button" class="filter-tab-btn" data-cat="derby" onclick="filterByCategory('derby')">ТУФЛИ</button>
+            <button type="button" class="filter-tab-btn" data-cat="boots" onclick="filterByCategory('boots')">БОТИНКИ</button>
+            <button type="button" class="filter-tab-btn" data-cat="new" onclick="filterByCategory('new')">НОВИНКИ</button>
+          </div>
+
+          <div class="catalog-actions-group">
+            <span id="catalogResultsCount" style="font-family: var(--font-editorial); font-size: 0.75rem; color: var(--color-text-dim);">8 моделей</span>
+            <select class="sort-select" onchange="setCatalogSort(this.value)" title="Сортировка каталога">
+              <option value="popular">По популярности</option>
+              <option value="price-asc">Цена: по возрастанию</option>
+              <option value="price-desc">Цена: по убыванию</option>
+              <option value="new">Сначала новинки</option>
+            </select>
+
+            <div class="layout-switch">
+              <button type="button" class="layout-btn active" id="btnLayoutGrid" onclick="setCatalogLayout('grid-4')" title="Сетка 4 в ряд">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </button>
+              <button type="button" class="layout-btn" id="btnLayoutEditorial" onclick="setCatalogLayout('editorial-2')" title="Крупный вид 2 в ряд">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="8"/><rect x="3" y="13" width="18" height="8"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="catalog-grid grid-4 reveal-on-scroll" id="catalogGrid">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHOLESALE B2B CALCULATOR ("ОПТОВЫМ ПОКУПАТЕЛЯМ") -->
+    <section class="wholesale-section" id="wholesaleSection">
+      <div class="container">
+        <div class="wholesale-card-container reveal-on-scroll">
+          <div class="wholesale-intro">
+            <span class="section-label">B2B ПАРТНЕРСТВО</span>
+            <h2 class="display-title-2">РАЗВИВАЙТЕ ОБУВНОЙ БИЗНЕС ВМЕСТЕ С OPTOMIX</h2>
+            <p>
+              Оптовые поставки актуальных моделей обуви для розничных магазинов, шоурумов и онлайн-предпринимателей. Минимальный заказ — всего <strong>1 линейка</strong>. Рассчитайте окупаемость партии онлайн:
+            </p>
+          </div>
+
+          <div class="calculator-box">
+            <!-- Inputs -->
+            <div class="calc-inputs-col">
+              <div class="calc-field-group">
+                <div class="calc-label-row">
+                  <label for="calcModelSelect" class="calc-label">Выберите модель обуви:</label>
+                </div>
+                <select id="calcModelSelect" class="calc-select"></select>
+              </div>
+
+              <div class="calc-field-group">
+                <div class="calc-label-row">
+                  <span class="calc-label">Объем заказа (линеек / коробок):</span>
+                  <span class="calc-badge-val" id="calcBoxesValue">3 линейки</span>
+                </div>
+                <input type="range" id="calcBoxesSlider" class="calc-range" min="1" max="25" value="3" step="1">
+                <div style="display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--color-text-dim); font-family: var(--font-editorial);">
+                  <span>1 коробка</span>
+                  <span>5 (скидка 3%)</span>
+                  <span>10 (скидка 7%)</span>
+                  <span>25 коробок</span>
+                </div>
+              </div>
+
+              <div class="calc-field-group">
+                <div class="calc-label-row">
+                  <span class="calc-label">Ваша планируемая наценка в рознице:</span>
+                  <span class="calc-badge-val" id="calcMarkupValue">+120%</span>
+                </div>
+                <input type="range" id="calcMarkupSlider" class="calc-range" min="60" max="200" value="120" step="5">
+                <div style="display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--color-text-dim); font-family: var(--font-editorial);">
+                  <span>+60% (эконом)</span>
+                  <span>+120% (стандарт)</span>
+                  <span>+200% (бутик)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="calc-results-col">
+              <div>
+                <div class="calc-results-header">
+                  <span class="calc-results-title">ФИНАНСОВЫЙ РАСЧЕТ ПАРТИИ</span>
+                  <span class="calc-roi-badge" id="calcRoiBadge">ROI 120%</span>
+                </div>
+
+                <div class="calc-metrics-grid">
+                  <div class="calc-metric-card">
+                    <div class="metric-lbl">Всего пар обуви:</div>
+                    <div class="metric-val" id="calcTotalPairs">24 пары</div>
+                  </div>
+                  <div class="calc-metric-card">
+                    <div class="metric-lbl">Оптовая закупка:</div>
+                    <div class="metric-val" id="calcWholesaleInvest">46 800 сом</div>
+                  </div>
+                  <div class="calc-metric-card">
+                    <div class="metric-lbl">Цена за пару в рознице:</div>
+                    <div class="metric-val" id="calcRetailPairPrice">4 290 сом</div>
+                  </div>
+                  <div class="calc-metric-card">
+                    <div class="metric-lbl">Ожидаемая выручка:</div>
+                    <div class="metric-val" id="calcRetailRevenue">102 960 сом</div>
+                  </div>
+                </div>
+
+                <div style="padding: 14px 18px; background-color: rgba(0, 168, 90, 0.15); border: 1px solid var(--color-emerald); border-radius: 2px; margin-bottom: 24px;">
+                  <div style="font-family: var(--font-editorial); font-size: 0.6875rem; color: var(--color-cream-muted); text-transform: uppercase;">ВАША ЧИСТАЯ ПРИБЫЛЬ С ПАРТИИ:</div>
+                  <div class="metric-val emerald" id="calcNetProfit" style="font-size: 1.75rem; margin-top: 4px;">+56 160 сом</div>
+                </div>
+              </div>
+
+              <div class="calc-cta-group">
+                <button type="button" class="btn-secondary-emerald" onclick="openPriceListModal()">ПОЛУЧИТЬ ОПТОВЫЙ ПРАЙС</button>
+                <button type="button" class="btn-whatsapp-solid" id="btnCalcWhatsApp">НАПИСАТЬ В WHATSAPP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ABOUT COMPANY SECTION ("О КОМПАНИИ") -->
+    <section class="about-section" id="aboutSection">
+      <div class="container about-grid">
+        <div class="about-info-col reveal-on-scroll">
+          <span class="section-label">О КОМПАНИИ</span>
+          <h2 class="display-title-2" style="margin-bottom: 24px;">OPTOMIX.KG</h2>
+
+          <p class="about-text-lead">
+            Оптовый магазин обуви и основатель бренда <strong>MOND</strong>. Работаем с предпринимателями и магазинами, предлагая актуальные модели обуви для дальнейшей продажи.
+          </p>
+
+          <p class="about-text-body">
+            Мы находимся в самом сердце оптовой торговли Центральной Азии — на рынке «Дордой» в Бишкеке. Лично контролируем производство фирменных линеек MOND, следим за трендами мужской моды и формируем ассортимент, который обеспечивает высокую оборачиваемость и маржинальность для наших партнеров.
+          </p>
+
+          <div class="about-stats-grid">
+            <div class="stat-box">
+              <div class="stat-number">4 000+</div>
+              <div class="stat-label">ПОДПИСЧИКОВ В INSTAGRAM</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">MOND</div>
+              <div class="stat-label">СОБСТВЕННЫЙ БРЕНД</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">ОТ 1 ЛИН.</div>
+              <div class="stat-label">МИНИМАЛЬНЫЙ ЗАКАЗ</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">КЫРГЫЗСТАН</div>
+              <div class="stat-label">ОПТОВЫЕ ПОСТАВКИ И СНГ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-media-col reveal-on-scroll reveal-delay-1">
+          <div class="about-showroom-card">
+            <img src="assets/images/showroom_optomix.jpg" alt="Оптовый шоурум OPTOMIX и обувь бренда MOND на рынке Дордой">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SHOWROOM & CONTACTS ("КОНТАКТЫ") -->
+    <section class="contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-label">ЛОКАЦИЯ И СВЯЗЬ</span>
+          <h2 class="display-title-2">НАШ ШОУРУМ</h2>
+        </div>
+
+        <div class="contacts-grid reveal-on-scroll">
+          <div class="showroom-info-card">
+            <div class="showroom-header">
+              <div class="showroom-tag">ТОЧКА ОПТОВЫХ ПРОДАЖ</div>
+              <h3 class="showroom-title">OPTOMIX SHOWROOM</h3>
+
+              <div class="showroom-address-list">
+                <div class="addr-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <div>
+                    <strong>Кыргызстан, г. Бишкек</strong><br>
+                    ТРК «Дордой», рынок «Кербен», ряд 9, контейнер 58
+                  </div>
+                </div>
+
+                <div class="addr-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <div>
+                    <strong>График работы шоурума:</strong><br>
+                    Ежедневно: 07:00 – 16:00 (время Бишкек)
+                  </div>
+                </div>
+
+                <div class="addr-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <div>
+                    <strong>Отдел оптовых продаж:</strong><br>
+                    Консультации и отправка заказов 24/7 в мессенджерах
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contacts-actions-row">
+              <a href="https://wa.me/996700000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BE%D0%BF%D1%82%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%86%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B2%20OPTOMIX" target="_blank" rel="noopener" class="btn-whatsapp-solid">
+                WHATSAPP
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-outline">
+                INSTAGRAM
+              </a>
+              <a href="https://2gis.kg/bishkek" target="_blank" rel="noopener" class="btn-outline">
+                ПОСТРОИТЬ МАРШРУТ
+              </a>
+            </div>
+          </div>
+
+          <div class="contacts-map-card">
+            <div class="map-visual-placeholder">
+              <div class="map-pin-pulse">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="map-coords-title">ДОРДОЙ • КЕРБЕН 9 / КОНТ. 58</div>
+              <div class="map-coords-sub">42.9298° N, 74.6291° E • БИШКЕК, КЫРГЫЗСТАН</div>
+              <p style="font-size: 0.8125rem; color: var(--color-text-muted); max-width: 360px; line-height: 1.4;">
+                Прямая отгрузка из контейнера, проверка качества образцов на месте, отправка во все регионы день в день.
+              </p>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+              <button type="button" class="btn-primary" style="flex: 1;" onclick="openPriceListModal()">
+                ЗАПРОСИТЬ ПРАЙС-ЛИСТ 2026
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-big-logo">OPTOMIX<span>.KG</span></div>
+        <div class="footer-tagline">ОБУВЬ ОПТОМ • ОСНОВАТЕЛЬ БРЕНДА MOND</div>
+      </div>
+
+      <div class="footer-links-row">
+        <a href="#catalogSection" class="footer-link">Каталог</a>
+        <a href="#mondBrandSection" class="footer-link">Бренд MOND</a>
+        <a href="#wholesaleSection" class="footer-link">Оптовикам</a>
+        <a href="#aboutSection" class="footer-link">О компании</a>
+        <a href="#contacts" class="footer-link">Контакты</a>
+        <a href="javascript:void(0)" onclick="openPriceListModal()" class="footer-link" style="color: var(--color-emerald);">Скачать прайс</a>
+      </div>
+
+      <div class="footer-bottom">
+        <div>OPTOMIX.KG © 2026. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</div>
+        <div>КЫРГЫЗСТАН, БИШКЕК • ДОРДОЙ, КЕРБЕН 9/58</div>
+        <div>MEMBER OF MOND FOOTWEAR GROUP</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALS & DRAWERS
+       ======================================================================== -->
+  
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+
+  <!-- Quick View Modal -->
+  <div class="quick-view-modal" id="quickViewModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close-btn" onclick="closeQuickView()" aria-label="Закрыть">✕</button>
+    <div id="quickViewModalContent">
+      <!-- Dynamic content from app.js -->
+    </div>
+  </div>
+
+  <!-- B2B Wholesale Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">ОПТОВЫЙ ЗАКАЗ (ЛИНЕЙКИ)</h3>
+      <button type="button" class="modal-close-btn" style="position: static;" onclick="cart.closeCartDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartEmptyState" class="cart-empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--color-text-dim);"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>Ваша оптовая корзина пуста.<br>Добавьте линейки нужных моделей из каталога.</p>
+        <button class="btn-primary" onclick="cart.closeCartDrawer(); filterByCategory('all');">В КАТАЛОГ</button>
+      </div>
+
+      <div id="cartItemsContainer">
+        <!-- Dynamic Cart Items -->
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cartFooter" style="display: none;">
+      <div class="cart-summary-block">
+        <div class="sum-row">
+          <span>Всего коробок:</span>
+          <span id="cartTotalBoxes">0 коробок</span>
+        </div>
+        <div class="sum-row">
+          <span>Всего обуви:</span>
+          <span id="cartTotalPairs">0 пар</span>
+        </div>
+        <div class="sum-row">
+          <span>Стоимость партии:</span>
+          <span id="cartSubtotal">0 сом</span>
+        </div>
+        <div class="sum-row" id="cartDiscountRow" style="display: none; color: var(--color-emerald);">
+          <span>Оптовая скидка:</span>
+          <span id="cartDiscountAmount">-0 сом</span>
+        </div>
+        <div class="sum-row total-row">
+          <span>ИТОГО К ОПЛАТЕ:</span>
+          <span class="sum-val" id="cartFinalTotal">0 сом</span>
+        </div>
+      </div>
+
+      <div class="cart-form-inputs">
+        <input type="text" id="cartCustomerName" class="cart-input" placeholder="Ваше имя / Компания">
+        <input type="text" id="cartCustomerCity" class="cart-input" placeholder="Город доставки">
+      </div>
+
+      <button type="button" class="btn-whatsapp-solid" id="btnCartCheckout" style="width: 100%;">
+        ОТПРАВИТЬ ЗАКАЗ В WHATSAPP
+      </button>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="wishlist-drawer" id="wishlistDrawer" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">ИЗБРАННЫЕ МОДЕЛИ</h3>
+      <button type="button" class="modal-close-btn" style="position: static;" onclick="cart.closeWishlistDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="wishlistEmptyState" class="wishlist-empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--color-text-dim);"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <p>Список избранного пуст.<br>Отмечайте интересные позиции в каталоге сердечком.</p>
+      </div>
+
+      <div id="wishlistItemsContainer">
+        <!-- Dynamic wishlist items -->
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="wishlistFooter" style="display: none;">
+      <button type="button" class="btn-whatsapp-solid" id="btnWishlistWhatsApp" style="width: 100%;">
+        ЗАПРОСИТЬ НАЛИЧИЕ ИЗБРАННОГО В WHATSAPP
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close-btn" onclick="closeSearchModal()">✕</button>
+    <div style="font-family: var(--font-editorial); font-size: 0.75rem; letter-spacing: 0.15em; color: var(--color-emerald); margin-bottom: 12px; text-transform: uppercase;">
+      ПОИСК ПО КАТАЛОГУ OPTOMIX & MOND
+    </div>
+    <div class="search-input-wrap">
+      <input type="text" id="searchModalInput" class="search-input" placeholder="Поиск модели, артикула (напр. APEX, Челси, Derby)..." autocomplete="off">
+    </div>
+    <div class="search-results-list" id="searchResultsContainer">
+      <div class="search-hint">Введите минимум 2 символа для быстрого поиска...</div>
+    </div>
+  </div>
+
+  <!-- Price List Download Modal -->
+  <div class="price-list-modal" id="priceListModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close-btn" onclick="closePriceListModal()">✕</button>
+    <div style="font-family: var(--font-editorial); font-size: 0.75rem; letter-spacing: 0.15em; color: var(--color-emerald); margin-bottom: 8px; text-transform: uppercase;">
+      ОПТОВЫЙ КАТАЛОГ 2026
+    </div>
+    <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--color-cream); margin-bottom: 12px;">ПОЛУЧИТЬ ПРАЙС-ЛИСТ MOND & OPTOMIX</h3>
+    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 24px; line-height: 1.5;">
+      Укажите ваш номер телефона и удобный мессенджер. Менеджер отправит полный PDF-каталог с оптовыми ценами и остатками на складе в течение 5 минут.
+    </p>
+
+    <form onsubmit="handlePriceListRequest(event)" style="display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <label for="priceListName" style="font-family: var(--font-editorial); font-size: 0.75rem; color: var(--color-text-dim); display: block; margin-bottom: 6px;">ВАШЕ ИМЯ:</label>
+        <input type="text" id="priceListName" class="search-input" placeholder="Иван / Магазин 'Footwear'" required>
+      </div>
+
+      <div>
+        <label for="priceListPhone" style="font-family: var(--font-editorial); font-size: 0.75rem; color: var(--color-text-dim); display: block; margin-bottom: 6px;">НОМЕР ТЕЛЕФОНА (WHATSAPP / TELEGRAM):</label>
+        <input type="tel" id="priceListPhone" class="search-input" placeholder="+996 (___) __-__-__" required>
+      </div>
+
+      <div style="display: flex; gap: 18px; margin: 6px 0;">
+        <label style="font-size: 0.8125rem; color: var(--color-cream); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="radio" name="priceChannel" value="WhatsApp" checked style="accent-color: var(--color-emerald);"> WhatsApp
+        </label>
+        <label style="font-size: 0.8125rem; color: var(--color-cream); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="radio" name="priceChannel" value="Telegram" style="accent-color: var(--color-emerald);"> Telegram
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary" style="margin-top: 10px; width: 100%;">
+        ОТПРАВИТЬ МНЕ ПРАЙС-ЛИСТ
+      </button>
+    </form>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
